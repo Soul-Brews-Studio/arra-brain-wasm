@@ -1,0 +1,19 @@
+{
+  "name": "brain-wasm",
+  "version": "0.1.0",
+  "description": "Memory > Brain WASM: brain-view's brain with its numbers in WebAssembly (concept links, the whole layout, the per-frame colours, the pointer pick), built twice, in Rust and in Zig, giving the same bytes as the JavaScript brain. Uses brain-view's UI and three.js scene.",
+  "entry": "./index.ts",
+  "tier": "extra",
+  "depends": ["brain-view"],
+  "pages": [{ "path": "/map?view=brain-wasm", "mjs": "brain-wasm.mjs" }],
+  "ui": ["engine.mjs", "brain_engine_rust.wasm", "brain_engine_zig.wasm"],
+  "menu": [{ "section": "memory", "label": "Brain WASM", "path": "/map?view=brain-wasm" }],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "engine": { "type": "string", "enum": ["rust", "zig"], "default": "rust", "description": "Which build of the engine runs: Rust or Zig (the same bytes either way)" },
+      "mode": { "type": "string", "enum": ["project", "concept", "month"], "default": "project", "description": "Colour the points by project, first concept or month" },
+      "motion": { "type": "boolean", "default": true, "description": "Sweeps, eased paint and lightning; off = jump" }
+    }
+  }
+}

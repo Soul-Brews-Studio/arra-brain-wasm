@@ -1,0 +1,7 @@
+{
+  "name": "brain-wasm",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "./build.sh", "test": "bun test" },
+  "devDependencies": { "three": "0.182.0" }
+}

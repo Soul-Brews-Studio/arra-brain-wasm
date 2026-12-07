@@ -1,0 +1,17 @@
+[package]
+name = "brain_engine"
+version = "0.1.0"
+edition = "2021"
+description = "brain-wasm's engine in Rust: links, the whole layout, per-frame paint and the pointer pick of brain-view"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
