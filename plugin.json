@@ -6,7 +6,7 @@
   "tier": "extra",
   "depends": ["brain-view"],
   "pages": [{ "path": "/map?view=brain-wasm", "mjs": "brain-wasm.mjs" }],
-  "ui": ["engine.mjs", "brain_engine_rust.wasm", "brain_engine_zig.wasm"],
+  "ui": ["engine.mjs", "bench.mjs", "brain_engine_rust.wasm", "brain_engine_zig.wasm"],
   "menu": [{ "section": "memory", "label": "Brain WASM", "path": "/map?view=brain-wasm" }],
   "configSchema": {
     "type": "object",

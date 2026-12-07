@@ -14,7 +14,7 @@
 //! zig/engine.zig exports the same functions; tests/equiv.test.mjs checks Rust = Zig = brain-view's JS.
 
 use std::alloc::{alloc, dealloc, Layout};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::f64::consts::PI;
 
 #[link(wasm_import_module = "env")]
@@ -90,19 +90,26 @@ fn fib(k: usize, n: usize) -> [f64; 3] {
 }
 
 /// Each file links to the newest earlier file that shares one of its first two concepts (ids, -1 = none).
-/// Writes index pairs to `out` (room for 4 * n) and returns how many u32 it wrote.
+/// Writes index pairs to `out` (room for 4 * n) and returns how many u32 it wrote. Concept ids arrive dense, so the
+/// "last file with this concept" map is an array; for one file both concepts can name the same earlier file, and
+/// that link is written once, as JS's `seen` set does.
 #[no_mangle]
 pub extern "C" fn links(n: usize, c0: *const i32, c1: *const i32, out: *mut u32) -> usize {
     let (c0, c1) = unsafe { (std::slice::from_raw_parts(c0, n), std::slice::from_raw_parts(c1, n)) };
     let out = unsafe { std::slice::from_raw_parts_mut(out, n * 4) };
-    let (mut last, mut seen, mut w) = (BTreeMap::<i32, usize>::new(), BTreeSet::<u64>::new(), 0usize);
+    let maxc = c0.iter().chain(c1.iter()).copied().max().unwrap_or(-1);
+    let mut last = vec![-1i64; (maxc + 1).max(0) as usize];
+    let mut w = 0usize;
     for i in 0..n {
-        for c in [c0[i], c1[i]] {
+        let mut first = -1i64;
+        for (which, c) in [c0[i], c1[i]].into_iter().enumerate() {
             if c < 0 { continue; }
-            if let Some(&j) = last.get(&c) {
-                if seen.insert(j as u64 * n as u64 + i as u64) { out[w] = j as u32; out[w + 1] = i as u32; w += 2; }
+            let j = last[c as usize];
+            if j >= 0 && !(which == 1 && j == first) {
+                out[w] = j as u32; out[w + 1] = i as u32; w += 2;
+                if which == 0 { first = j; }
             }
-            last.insert(c, i);
+            last[c as usize] = i as i64;
         }
     }
     w

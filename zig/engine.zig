@@ -109,7 +109,7 @@ fn lessF32(_: void, a: f32, b: f32) bool {
     return key(a) < key(b);
 }
 fn pct(v: []f32, q: f64) f64 {
-    std.mem.sort(f32, v, {}, lessF32);
+    std.mem.sortUnstable(f32, v, {}, lessF32);   // values only: equal keys are equal bits, any order
     const at: usize = @intFromFloat(@floor(@as(f64, @floatFromInt(v.len)) * q));
     return v[@min(at, v.len - 1)];
 }

@@ -7,7 +7,10 @@ import { loadEngine } from './engine.mjs';
 
 function mount(ctx) {
   const name = ctx.options?.engine === 'zig' ? 'zig' : 'rust';
-  return mountBrain(ctx, () => loadEngine(ctx.host.ui(`brain_engine_${name}.wasm`), name));
+  const view = mountBrain(ctx, () => loadEngine(ctx.host.ui(`brain_engine_${name}.wasm`), name));
+  // JS against Rust and Zig in this browser, from the console while the page is open: await brainBench()
+  window.brainBench = (opts = {}) => import('./bench.mjs').then((m) => m.run({ THREE: ctx.THREE, host: ctx.host, ...opts }));
+  return { ...view, dispose() { delete window.brainBench; view.dispose?.(); } };
 }
 
 export default { name: 'brain-wasm', mount };
