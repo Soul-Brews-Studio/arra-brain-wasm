@@ -72,6 +72,10 @@ bun install && bun test  # tests/equiv.test.mjs: Rust = Zig = brain-view's JS, b
 BRAIN_MAP3D=map3d.json bun test   # the same on a saved GET /api/map3d body
 ```
 
+Or with [just](https://just.systems): `just build` (or `build-rust`, `build-zig`), `just test`, `just map3d` then
+`just test-real`, `just engine zig`, `just size`. `just` lists them all. `ORACLE_URL` points the API recipes at a server
+(default `http://localhost:47778`).
+
 The tests compare links, both layouts, the colours (through brain-motion's own loops: paint, time travel, tween,
 from random brightness) and the pick (400 rays against three.js's raycast). Mutants fail them: a Zig layout with one
 force step less, a Rust tween in f32.
