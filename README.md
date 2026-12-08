@@ -5,8 +5,16 @@ and in Zig. Same picture as the JavaScript Brain, byte for byte.
 
 ## Install
 
-Copy or clone this folder into `~/.arra/plugins/brain-wasm`, next to `~/.arra/plugins/brain-view` (it uses brain-view's
-UI and scene, `depends: ["brain-view"]`). arra picks it up without a restart: the tab appears in Memory.
+Install brain-view first (this plugin uses its UI and scene, `depends: ["brain-view"]`), then this one:
+
+```
+oracle_plugin_install  { "source": "Soul-Brews-Studio/arra-brain-view", "enable": true }
+oracle_plugin_install  { "source": "Soul-Brews-Studio/arra-brain-wasm", "enable": true }
+```
+
+Or clone both into a plugin folder arra searches (`~/.arra/plugins/brain-view` and `~/.arra/plugins/brain-wasm`). No
+restart needed: the Brain WASM tab appears in Memory. The two engine builds are committed, so no toolchain is needed
+to run it.
 
 ## How it works
 
